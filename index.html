@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Q4 Seatwork 1</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+        body{
+        background-image:url("https://i.pinimg.com/1200x/6d/e4/9a/6de49a938f344f0937f63f75417839b2.jpg");
+    background-size:cover;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+    color:white;
+    }
+
+    .main-card{
+    background:rgba(0,0,0,0.45);
+    border-radius:20px;
+    padding:40px;
+    margin-top:80px;
+    max-width:400px;
+}
+</style>
+
+</head>
+<body>
+
+    <center>
+
+    <div class="container d-flex justify-content-center">
+    <div class="main-card">
+
+        <h1 class="text-center mb-4">Log In</h1>
+
+    <form onsubmit="return loginAccount()">
+
+        <label>Username:</label>
+<br>
+
+    <input type="text" id="user" placeholder="Username..." class="form-control rounded">
+<br>
+
+    <label>Password:</label>
+    <p id="display" class="fst-italic text-warning"></p>
+
+    <input type="text" id="pass" placeholder="******" class="form-control rounded">
+<br><br>
+        <button id="loginBTN" type="submit" class="btn btn-primary w-100">Log In </button>
+
+</form>
+
+        </div>
+    </div>
+</center>
+
+
+<script>
+let attempt_counter = 0;
+
+    function loginAccount(){
+    let username = document.getElementById("user").value;
+    let password = document.getElementById("pass").value;
+    let correct_user = "erinmisseshim67";
+    let correct_pass = "imdagoat200";
+    let denied = "Access denied. Account locked after 3 attempts!";
+
+    while (attempt_counter < 3) {
+    if(username === "" || password === ""){
+        alert("Please enter username and password.");
+        return false;
+    }
+
+    if(username === correct_user && password === correct_pass){
+        alert("Welcome " + username + "!");
+        attempt_counter = 0;
+        document.getElementById("display").innerHTML = "";
+
+}
+
+    else{
+        attempt_counter++;
+        document.getElementById("display").innerHTML =
+        "Incorrect username or password. Attempt " +
+        attempt_counter + " of 3";
+
+    if(attempt_counter >= 3){
+        alert(denied);
+        document.getElementById("loginBTN").disabled = true;
+        }
+
+}
+
+}
+return false;
+
+}
+
+</script>
+
+</body>
+</html>
